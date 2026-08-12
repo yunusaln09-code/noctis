@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>NOCTIS — Bir Gece Hikâyesi</title>
+
+<style>
+
+/* =====================================================
+   GENEL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    margin: 0;
+
+    width: 100%;
+
+    min-height: 100%;
+
+}
+
+body {
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    color: #f5f1e8;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 15%,
+            #25344f 0%,
+            #111a2b 32%,
+            #05080f 70%,
+            #020307 100%
+        );
+
+}
+
+
+/* =====================================================
+   YILDIZLAR
+===================================================== */
+
+#stars {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+.star {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 7px white;
+
+    animation:
+        starMove linear infinite,
+        starPulse ease-in-out infinite;
+
+}
+
+@keyframes starMove {
+
+    from {
+
+        transform:
+            translateY(0);
+
+    }
+
+    to {
+
+        transform:
+            translate(
+                var(--moveX),
+                -120vh
+            );
+
+    }
+
+}
+
+@keyframes starPulse {
+
+    0%,
+    100% {
+
+        opacity: .15;
+
+    }
+
+    50% {
+
+        opacity: 1;
+
+    }
+
+}
+
+
+/* =====================================================
+   IŞIKLAR
+===================================================== */
+
+.light {
+
+    position: fixed;
+
+    width: 450px;
+
+    height: 450px;
+
+    border-radius: 50%;
+
+    filter: blur(110px);
+
+    opacity: .12;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    animation:
+        lightMove 18s ease-in-out infinite alternate;
+
+}
+
+.light.one {
+
+    background: #648cff;
+
+    left: -220px;
+
+    top: -180px;
+
+}
+
+.light.two {
+
+    background: #9c6cff;
+
+    right: -220px;
+
+    bottom: -200px;
+
+    animation-delay: -7s;
+
+}
+
+@keyframes lightMove {
+
+    from {
+
+        transform:
+            translate(0,0)
+            scale(1);
+
+    }
+
+    to {
+
+        transform:
+            translate(130px,80px)
+            scale(1.3);
+
+    }
+
+}
+
+
+/* =====================================================
+   ANA KART
+===================================================== */
+
+.scene {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: min(760px, 92%);
+
+    min-height: 82vh;
+
+    margin: 5vh auto;
+
+    padding: 50px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    border-radius: 34px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.075),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    box-shadow:
+
+        0 40px 120px
+        rgba(0,0,0,.65),
+
+        inset 0 1px 0
+        rgba(255,255,255,.08);
+
+    backdrop-filter:
+        blur(28px);
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   BAŞLIK
+===================================================== */
+
+.brand {
+
+    font-size: 16px;
+
+    letter-spacing: 8px;
+
+    color: #c5d2e5;
+
+    margin-bottom: 18px;
+
+    opacity: .8;
+
+}
+
+.title {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(34px, 6vw, 58px);
+
+    font-weight: 400;
+
+    letter-spacing: 3px;
+
+    margin: 0 0 15px;
+
+    background:
+
+        linear-gradient(
+            110deg,
+            #ffffff,
+            #b9c9df,
+            #ffffff
+        );
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+}
+
+.description {
+
+    max-width: 540px;
+
+    color: #9faabd;
+
+    line-height: 1.8;
+
+    font-size: 15px;
+
+    margin-bottom: 35px;
+
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.progress {
+
+    width: 100%;
+
+    max-width: 520px;
+
+    margin-bottom: 25px;
+
+}
+
+.progressText {
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    color: #7f8da4;
+
+    margin-bottom: 9px;
+
+}
+
+.progressLine {
+
+    height: 2px;
+
+    background:
+        rgba(255,255,255,.08);
+
+}
+
+.progressBar {
+
+    height: 100%;
+
+    width: 14%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #7895c7,
+            #ffffff
+        );
+
+    transition:
+        width 1s ease;
+
+}
+
+
+/* =====================================================
+   SORU
+===================================================== */
+
+.question {
+
+    width: 100%;
+
+    max-width: 600px;
+
+}
+
+.question h2 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 25px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    margin:
+        10px 0 25px;
+
+}
+
+
+/* =====================================================
+   SEÇENEKLER
+===================================================== */
+
+.options {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 12px;
+
+}
+
+.option {
+
+    min-height: 65px;
+
+    padding: 18px 15px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 16px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.09);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.055),
+            rgba(255,255,255,.015)
+        );
+
+    color: #dce3ee;
+
+    cursor: pointer;
+
+    transition:
+        .4s;
+
+}
+
+.option:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(220,230,255,.4);
+
+    background:
+        rgba(255,255,255,.09);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.35);
+
+}
+
+.option.selected {
+
+    transform:
+        scale(1.035);
+
+    border-color:
+        rgba(235,245,255,.7);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(150,175,220,.24),
+            rgba(255,255,255,.08)
+        );
+
+    box-shadow:
+        0 0 35px
+        rgba(150,185,255,.18);
+
+}
+
+
+/* =====================================================
+   BUTON
+===================================================== */
+
+.button {
+
+    margin-top: 22px;
+
+    padding:
+        15px 42px;
+
+    border-radius: 50px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    background:
+        rgba(255,255,255,.07);
+
+    color: white;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition:
+        .4s;
+
+}
+
+.button:hover {
+
+    transform:
+        translateY(-3px);
+
+    background:
+        rgba(255,255,255,.14);
+
+    box-shadow:
+        0 0 35px
+        rgba(180,210,255,.2);
+
+}
+
+
+/* =====================================================
+   GEÇİŞLER
+===================================================== */
+
+.transitionOut {
+
+    animation:
+        leave .6s
+        ease forwards;
+
+}
+
+.transitionIn {
+
+    animation:
+        enter .8s
+        ease forwards;
+
+}
+
+@keyframes leave {
+
+    to {
+
+        opacity: 0;
+
+        transform:
+            translateY(-35px)
+            scale(.9);
+
+        filter:
+            blur(10px);
+
+    }
+
+}
+
+@keyframes enter {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(.9);
+
+        filter:
+            blur(10px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:
+            blur(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   KABUL EKRANI
+===================================================== */
+
+.acceptScreen {
+
+    display: none;
+
+    width: 100%;
+
+    max-width: 600px;
+
+    animation:
+        appear 1s ease forwards;
+
+}
+
+.acceptTitle {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(28px, 5vw, 45px);
+
+    line-height: 1.4;
+
+    margin-bottom: 20px;
+
+}
+
+.acceptText {
+
+    color: #929db0;
+
+    line-height: 1.8;
+
+    margin-bottom: 35px;
+
+}
+
+.acceptButton {
+
+    padding:
+        18px 55px;
+
+    border-radius:
+        50px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.3);
+
+    background:
+
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,.12),
+            rgba(130,160,220,.15)
+        );
+
+    color: white;
+
+    font-size: 14px;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    transition:
+        .4s;
+
+}
+
+.acceptButton:hover {
+
+    transform:
+        scale(1.07);
+
+    box-shadow:
+        0 0 45px
+        rgba(180,210,255,.35);
+
+}
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.8)
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   HAVAİ FİŞEK FİNAL
+===================================================== */
+
+.finalScreen {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 100;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(18,28,48,.88),
+            rgba(1,3,7,.98)
+        );
+
+    backdrop-filter:
+        blur(12px);
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    overflow-y: auto;
+
+}
+
+.finalContent {
+
+    position: relative;
+
+    z-index: 10;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform:
+        scale(.7);
+
+    animation:
+        finalAppear
+        1.8s
+        ease
+        4s
+        forwards;
+
+}
+
+.finalSmall {
+
+    font-size: 12px;
+
+    letter-spacing: 7px;
+
+    color: #9ba9bf;
+
+    margin-bottom: 20px;
+
+}
+
+.finalTitle {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(34px, 7vw, 70px);
+
+    line-height: 1.2;
+
+    letter-spacing: 4px;
+
+    background:
+
+        linear-gradient(
+            110deg,
+            #ffffff,
+            #b8c9e3,
+            #ffffff
+        );
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+}
+
+.finalSub {
+
+    margin-top: 20px;
+
+    color: #8793a8;
+
+    letter-spacing: 2px;
+
+    font-size: 14px;
+
+}
+
+@keyframes finalAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.65);
+
+        filter:
+            blur(15px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+
+        filter:
+            blur(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   HAVAİ FİŞEK PARÇALARI
+===================================================== */
+
+.spark {
+
+    position: fixed;
+
+    width: 4px;
+
+    height: 4px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 200;
+
+}
+
+
+/* =====================================================
+   BULUŞMA PLANI
+===================================================== */
+
+.meetingPlan {
+
+    display: none;
+
+    position: relative;
+
+    z-index: 20;
+
+    width: min(650px, 90%);
+
+    margin:
+        80vh auto 10vh;
+
+    padding: 35px;
+
+    border-radius: 28px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.09),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,.6);
+
+    backdrop-filter:
+        blur(25px);
+
+    text-align: center;
+
+    animation:
+        planAppear
+        1.5s
+        ease
+        forwards;
+
+}
+
+.meetingTitle {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(28px, 5vw, 42px);
+
+    margin-bottom: 10px;
+
+}
+
+.meetingSub {
+
+    color: #8e9aae;
+
+    margin-bottom: 30px;
+
+}
+
+.planItem {
+
+    padding:
+        20px;
+
+    margin:
+        12px 0;
+
+    border-radius:
+        16px;
+
+    text-align:
+        left;
+
+    background:
+        rgba(255,255,255,.045);
+
+    border:
+        1px solid
+        rgba(255,255,255,.07);
+
+    opacity: 0;
+
+    transform:
+        translateY(30px);
+
+    animation:
+        itemAppear
+        .8s
+        ease
+        forwards;
+
+}
+
+.planItem:nth-child(3) {
+    animation-delay: .2s;
+}
+
+.planItem:nth-child(4) {
+    animation-delay: .4s;
+}
+
+.planItem:nth-child(5) {
+    animation-delay: .6s;
+}
+
+.planItem:nth-child(6) {
+    animation-delay: .8s;
+}
+
+@keyframes planAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(80px)
+            scale(.9);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+@keyframes itemAppear {
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =====================================================
+   MOBİL
+===================================================== */
+
+@media(max-width:650px) {
+
+    .scene {
+
+        width: 94%;
+
+        min-height: 94vh;
+
+        margin:
+            3vh auto;
+
+        padding:
+            30px 20px;
+
+    }
+
+    .options {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+    .title {
+
+        font-size: 35px;
+
+    }
+
+    .meetingPlan {
+
+        width: 92%;
+
+        padding: 25px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- YILDIZLAR -->
+
+<div id="stars"></div>
+
+<div class="light one"></div>
+
+<div class="light two"></div>
+
+
+<!-- ANA EKRAN -->
+
+<div class="scene"
+     id="scene">
+
+
+    <div class="brand">
+
+        NOCTIS
+
+    </div>
+
+
+    <h1 class="title">
+
+        Bir Gece Hikâyesi
+
+    </h1>
+
+
+    <p class="description">
+
+        Bu geceyi sıradan bir buluşma olmaktan çıkarın.
+        Seçimlerinize göre size özel bir gece oluşturalım.
+
+    </p>
+
+
+    <!-- İLERLEME -->
+
+    <div class="progress"
+         id="progress">
+
+        <div class="progressText">
+
+            <span id="number">
+                01
+            </span>
+
+            &nbsp; / &nbsp;
+
+            07
+
+        </div>
+
+
+        <div class="progressLine">
+
+            <div class="progressBar"
+                 id="progressBar">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TEST -->
+
+    <div id="quiz">
+
+        <div class="question"
+             id="question">
+        </div>
+
+
+        <div class="options"
+             id="options">
+        </div>
+
+
+        <button class="button"
+                onclick="nextQuestion()">
+
+            DEVAM ET
+
+        </button>
+
+    </div>
+
+
+    <!-- KABUL -->
+
+    <div class="acceptScreen"
+         id="acceptScreen">
+
+
+        <div class="acceptTitle">
+
+            Bu geceyi<br>
+            birlikte yaşamaya hazır mısınız?
+
+        </div>
+
+
+        <div class="acceptText">
+
+            Bütün seçimler tamamlandı.<br>
+            Şimdi hikâyeyi başlatmanın zamanı.
+
+        </div>
+
+
+        <button class="acceptButton"
+                onclick="acceptNight()">
+
+            KABUL EDİYORUM ✨
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     FİNAL EKRANI
+===================================================== -->
+
+<div class="finalScreen"
+     id="finalScreen">
+
+
+    <div class="finalContent">
+
+        <div class="finalSmall">
+
+            NOCTIS
+
+        </div>
+
+
+        <div class="finalTitle">
+
+            O ZAMAN<br>
+            BU GECE BAŞLIYOR.
+
+        </div>
+
+
+        <div class="finalSub">
+
+            Güzel bir anı sizi bekliyor.
+
+        </div>
+
+    </div>
+
+
+    <!-- BULUŞMA PLANI -->
+
+    <div class="meetingPlan"
+         id="meetingPlan">
+
+
+        <div class="meetingTitle">
+
+            Buluşma Planı
+
+        </div>
+
+
+        <div class="meetingSub">
+
+            Bu gece için seçtiğiniz rota
+
+        </div>
+
+
+        <div class="planItem"
+             id="plan1">
+
+            🌲 <b>Başlangıç</b><br>
+            <span></span>
+
+        </div>
+
+
+        <div class="planItem"
+             id="plan2">
+
+            🌙 <b>Atmosfer</b><br>
+            <span></span>
+
+        </div>
+
+
+        <div class="planItem"
+             id="plan3">
+
+            🍽️ <b>Akşam</b><br>
+            <span></span>
+
+        </div>
+
+
+        <div class="planItem"
+             id="plan4">
+
+            ✨ <b>Final</b><br>
+            <span></span>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   SORULAR
+===================================================== */
+
+const questions = [
+
+    {
+
+        text:
+        "Bu gece nasıl bir his bırakmalı?",
+
+        options: [
+
+            "Sessiz ve romantik",
+
+            "Eğlenceli ve enerjik",
+
+            "Gizemli ve farklı",
+
+            "Sakin ve huzurlu"
+
+        ]
+
+    },
+
+
+    {
+
+        text:
+        "Şehrin gürültüsünden uzaklaşsanız nereye gidersiniz?",
+
+        options: [
+
+            "🌲 Gizli bir orman yolu",
+
+            "🏔️ Dağların sessizliği",
+
+            "🏞️ Saklı bir vadi",
+
+            "💧 Uzak bir şelale"
+
+        ]
+
+    },
+
+
+    {
+
+        text:
+        "Günün en güzel anı sizce hangisi?",
+
+        options: [
+
+            "🌅 Gün batımı",
+
+            "🌌 İlk yıldızlar",
+
+            "🌙 Ay ışığı",
+
+            "✨ Gece tamamen sessizleştiğinde"
+
+        ]
+
+    },
+
+
+    {
+
+        text:
+        "Bu gecenin tadı ne olsun?",
+
+        options: [
+
+            "☕ Kahve ve tatlı",
+
+            "🍝 Güzel bir akşam yemeği",
+
+            "🔥 Açık havada bir şeyler",
+
+            "🍰 Uzun bir tatlı molası"
+
+        ]
+
+    },
+
+
+    {
+
+        text:
+        "Birlikte ne yapmak daha güzel olur?",
+
+        options: [
+
+            "🚶 Sessizce yürümek",
+
+            "📸 Keşfetmek ve fotoğraf çekmek",
+
+            "🎵 Müzik dinlemek",
+
+            "💬 Saatlerce konuşmak"
+
+        ]
+
+    },
+
+
+    {
+
+        text:
+        "Gecenin temposu nasıl ilerlesin?",
+
+        options: [
+
+            "🐢 Yavaş ve sakin",
+
+            "⚡ Enerjik",
+
+            "🎭 Sürprizlerle",
+
+            "🌙 Akışına bırakalım"
+
+        ]
+
+    },
+
+
+    {
+
+        text:
+        "Ve gecenin sonunda ne kalsın?",
+
+        options: [
+
+            "❤️ Güzel bir anı",
+
+            "😂 Bol kahkaha",
+
+            "✨ Tekrar yapmak isteği",
+
+            "🌌 Unutulmayacak bir gece"
+
+        ]
+
+    }
+
+];
+
+
+let current = 0;
+
+let answers = [];
+
+
+/* =====================================================
+   SORUYU GÖSTER
+===================================================== */
+
+function showQuestion() {
+
+
+    const q =
+        questions[current];
+
+
+    const question =
+        document.getElementById(
+            "question"
+        );
+
+
+    const options =
+        document.getElementById(
+            "options"
+        );
+
+
+    question.innerHTML =
+        `<h2>${q.text}</h2>`;
+
+
+    options.innerHTML = "";
+
+
+    q.options.forEach(
+        text => {
+
+
+            const option =
+                document.createElement(
+                    "div"
+                );
+
+
+            option.className =
+                "option";
+
+
+            option.innerText =
+                text;
+
+
+            option.onclick =
+                function() {
+
+
+                    document
+                        .querySelectorAll(
+                            ".option"
+                        )
+                        .forEach(
+                            item =>
+                            item.classList.remove(
+                                "selected"
+                            )
+                        );
+
+
+                    option.classList.add(
+                        "selected"
+                    );
+
+
+                    answers[current] =
+                        text;
+
+
+                };
+
+
+            options.appendChild(
+                option
+            );
+
+
+        }
+    );
+
+
+    document.getElementById(
+        "number"
+    ).innerText =
+        String(
+            current + 1
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    document.getElementById(
+        "progressBar"
+    ).style.width =
+        (
+            (current + 1) /
+            questions.length *
+            100
+        ) + "%";
+
+
+    const quiz =
+        document.getElementById(
+            "quiz"
+        );
+
+
+    quiz.classList.remove(
+        "transitionIn"
+    );
+
+
+    void quiz.offsetWidth;
+
+
+    quiz.classList.add(
+        "transitionIn"
+    );
+
+}
+
+
+/* =====================================================
+   DEVAM
+===================================================== */
+
+function nextQuestion() {
+
+
+    if (!answers[current]) {
+
+
+        const button =
+            document.querySelector(
+                ".button"
+            );
+
+
+        button.innerText =
+            "ÖNCE BİR SEÇİM YAP";
+
+
+        setTimeout(
+            () => {
+
+                button.innerText =
+                    "DEVAM ET";
+
+            },
+            1200
+        );
+
+
+        return;
+
+    }
+
+
+    const quiz =
+        document.getElementById(
+            "quiz"
+        );
+
+
+    quiz.classList.remove(
+        "transitionIn"
+    );
+
+
+    quiz.classList.add(
+        "transitionOut"
+    );
+
+
+    setTimeout(
+        () => {
+
+
+            current++;
+
+
+            if (
+                current >=
+                questions.length
+            ) {
+
+
+                showAcceptScreen();
+
+
+                return;
+
+            }
+
+
+            quiz.classList.remove(
+                "transitionOut"
+            );
+
+
+            showQuestion();
+
+
+        },
+        600
+    );
+
+}
+
+
+/* =====================================================
+   KABUL EKRANI
+===================================================== */
+
+function showAcceptScreen() {
+
+
+    document.getElementById(
+        "quiz"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "progress"
+    ).style.display =
+        "none";
+
+
+    document.querySelector(
+        ".description"
+    ).innerText =
+        "Bütün seçimler tamamlandı.";
+
+
+    document.getElementById(
+        "acceptScreen"
+    ).style.display =
+        "block";
+
+}
+
+
+/* =====================================================
+   KABUL EDİYORUM
+===================================================== */
+
+function acceptNight() {
+
+
+    const finalScreen =
+        document.getElementById(
+            "finalScreen"
+        );
+
+
+    finalScreen.style.display =
+        "flex";
+
+
+    /*
+       Önce final yazısını göster
+    */
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                20,
+                30
+            );
+
+        },
+        400
+    );
+
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                80,
+                25
+            );
+
+        },
+        900
+    );
+
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                50,
+                18
+            );
+
+        },
+        1400
+    );
+
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                35,
+                45
+            );
+
+        },
+        1900
+    );
+
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                70,
+                45
+            );
+
+        },
+        2300
+    );
+
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                15,
+                55
+            );
+
+        },
+        2700
+    );
+
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                85,
+                55
+            );
+
+        },
+        3100
+    );
+
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                50,
+                35
+            );
+
+        },
+        3600
+    );
+
+
+    /*
+       Final patlaması
+    */
+
+    setTimeout(
+        () => {
+
+            launchFirework(
+                30,
+                20
+            );
+
+
+            launchFirework(
+                70,
+                20
+            );
+
+
+        },
+        4200
+    );
+
+
+    /*
+       Buluşma planını getir
+    */
+
+    setTimeout(
+        showMeetingPlan,
+        6000
+    );
+
+}
+
+
+/* =====================================================
+   HAVAİ FİŞEK
+===================================================== */
+
+function launchFirework(
+    xPercent,
+    yPercent
+) {
+
+
+    const x =
+        window.innerWidth *
+        xPercent / 100;
+
+
+    const targetY =
+        window.innerHeight *
+        yPercent / 100;
+
+
+    /*
+       Roket
+    */
+
+    const rocket =
+        document.createElement(
+            "div"
+        );
+
+
+    rocket.style.position =
+        "fixed";
+
+
+    rocket.style.left =
+        x + "px";
+
+
+    rocket.style.top =
+        window.innerHeight + "px";
+
+
+    rocket.style.width =
+        "5px";
+
+
+    rocket.style.height =
+        "18px";
+
+
+    rocket.style.borderRadius =
+        "50%";
+
+
+    rocket.style.background =
+        "white";
+
+
+    rocket.style.boxShadow =
+        "0 0 15px white";
+
+
+    rocket.style.zIndex =
+        "300";
+
+
+    rocket.style.pointerEvents =
+        "none";
+
+
+    document.body.appendChild(
+        rocket
+    );
+
+
+    /*
+       Yukarı çık
+    */
+
+    const animation =
+        rocket.animate(
+
+            [
+
+                {
+
+                    transform:
+                        "translateY(0)",
+
+                    opacity: 1
+
+                },
+
+                {
+
+                    transform:
+                        `translateY(${
+                            targetY -
+                            window.innerHeight
+                        }px)`,
+
+                    opacity: 1
+
+                }
+
+            ],
+
+            {
+
+                duration: 900,
+
+                easing:
+                    "cubic-bezier(.2,.8,.2,1)",
+
+                fill:
+                    "forwards"
+
+            }
+
+        );
+
+
+    animation.onfinish =
+        function() {
+
+
+            rocket.remove();
+
+
+            explode(
+                x,
+                targetY
+            );
+
+
+        };
+
+}
+
+
+/* =====================================================
+   PATLAMA
+===================================================== */
+
+function explode(
+    centerX,
+    centerY
+) {
+
+
+    const colors = [
+
+        "#ffffff",
+
+        "#7fc8ff",
+
+        "#9d7cff",
+
+        "#ff75c8",
+
+        "#ffd166",
+
+        "#6fffe9",
+
+        "#ff7b7b"
+
+    ];
+
+
+    const particleCount =
+        100;
+
+
+    for (
+        let i = 0;
+        i < particleCount;
+        i++
+    ) {
+
+
+        const spark =
+            document.createElement(
+                "div"
+            );
+
+
+        spark.className =
+            "spark";
+
+
+        const angle =
+            Math.random() *
+            Math.PI *
+            2;
+
+
+        const distance =
+            70 +
+            Math.random() *
+            220;
+
+
+        const moveX =
+            Math.cos(angle) *
+            distance;
+
+
+        const moveY =
+            Math.sin(angle) *
+            distance;
+
+
+        const size =
+            2 +
+            Math.random() *
+            3;
+
+
+        const color =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+
+        spark.style.left =
+            centerX + "px";
+
+
+        spark.style.top =
+            centerY + "px";
+
+
+        spark.style.width =
+            size + "px";
+
+
+        spark.style.height =
+            size + "px";
+
+
+        spark.style.background =
+            color;
+
+
+        spark.style.boxShadow =
+            "0 0 10px " +
+            color;
+
+
+        document.body.appendChild(
+            spark
+        );
+
+
+        spark.animate(
+
+            [
+
+                {
+
+                    transform:
+                        "translate(0,0) scale(1)",
+
+                    opacity: 1
+
+                },
+
+                {
+
+                    transform:
+                        `translate(
+                            ${moveX}px,
+                            ${moveY}px
+                        ) scale(.1)`,
+
+                    opacity: 0
+
+                }
+
+            ],
+
+            {
+
+                duration:
+                    1200 +
+                    Math.random() *
+                    800,
+
+                easing:
+                    "cubic-bezier(.15,.75,.25,1)",
+
+                fill:
+                    "forwards"
+
+            }
+
+        );
+
+
+        setTimeout(
+            () => {
+
+                spark.remove();
+
+            },
+            2200
+        );
+
+    }
+
+
+    /*
+       Patlama sonrası
+       küçük parçacıklar
+    */
+
+    for (
+        let i = 0;
+        i < 20;
+        i++
+    ) {
+
+
+        const spark =
+            document.createElement(
+                "div"
+            );
+
+
+        spark.className =
+            "spark";
+
+
+        const angle =
+            Math.random() *
+            Math.PI *
+            2;
+
+
+        const distance =
+            30 +
+            Math.random() *
+            100;
+
+
+        const moveX =
+            Math.cos(angle) *
+            distance;
+
+
+        const moveY =
+            Math.sin(angle) *
+            distance;
+
+
+        spark.style.left =
+            centerX + "px";
+
+
+        spark.style.top =
+            centerY + "px";
+
+
+        spark.style.width =
+            "2px";
+
+
+        spark.style.height =
+            "2px";
+
+
+        spark.style.background =
+            "white";
+
+
+        spark.style.boxShadow =
+            "0 0 8px white";
+
+
+        document.body.appendChild(
+            spark
+        );
+
+
+        spark.animate(
+
+            [
+
+                {
+
+                    transform:
+                        "translate(0,0)",
+
+                    opacity: 1
+
+                },
+
+                {
+
+                    transform:
+                        `translate(
+                            ${moveX}px,
+                            ${moveY}px
+                        )`,
+
+                    opacity: 0
+
+                }
+
+            ],
+
+            {
+
+                duration: 900,
+
+                easing:
+                    "ease-out",
+
+                fill:
+                    "forwards"
+
+            }
+
+        );
+
+
+        setTimeout(
+            () => {
+
+                spark.remove();
+
+            },
+            1000
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   BULUŞMA PLANI
+===================================================== */
+
+function showMeetingPlan() {
+
+
+    /*
+       Seçimleri plana aktar
+    */
+
+    document.querySelector(
+        "#plan1 span"
+    ).innerText =
+        answers[1] ||
+        "Doğal ve sakin bir başlangıç";
+
+
+    document.querySelector(
+        "#plan2 span"
+    ).innerText =
+        answers[2] ||
+        "Yıldızların altında sakin bir akşam";
+
+
+    document.querySelector(
+        "#plan3 span"
+    ).innerText =
+        answers[3] ||
+        "Güzel bir akşam yemeği";
+
+
+    document.querySelector(
+        "#plan4 span"
+    ).innerText =
+        answers[6] ||
+        "Unutulmayacak bir final";
+
+
+    /*
+       Final yazısını yukarı taşı
+    */
+
+    const finalContent =
+        document.querySelector(
+            ".finalContent"
+        );
+
+
+    finalContent.style.transition =
+        "1.2s ease";
+
+
+    finalContent.style.transform =
+        "translateY(-35vh) scale(.7)";
+
+
+    finalContent.style.opacity =
+        ".75";
+
+
+    /*
+       Planı göster
+    */
+
+    const plan =
+        document.getElementById(
+            "meetingPlan"
+        );
+
+
+    plan.style.display =
+        "block";
+
+
+    /*
+       Sayfayı planın olduğu
+       bölgeye kaydır
+    */
+
+    setTimeout(
+        () => {
+
+            plan.scrollIntoView({
+
+                behavior:
+                    "smooth",
+
+                block:
+                    "center"
+
+            });
+
+        },
+        300
+    );
+
+}
+
+
+/* =====================================================
+   YILDIZ OLUŞTUR
+===================================================== */
+
+function createStar() {
+
+
+    const star =
+        document.createElement(
+            "div"
+        );
+
+
+    star.className =
+        "star";
+
+
+    const size =
+        1 +
+        Math.random() * 3;
+
+
+    star.style.width =
+        size + "px";
+
+
+    star.style.height =
+        size + "px";
+
+
+    star.style.left =
+        Math.random() * 100 +
+        "%";
+
+
+    star.style.top =
+        Math.random() * 100 +
+        "%";
+
+
+    star.style.setProperty(
+        "--moveX",
+        (
+            Math.random() *
+            300 -
+            150
+        ) + "px"
+    );
+
+
+    star.style.animationDuration =
+
+        (
+            8 +
+            Math.random() * 15
+        ) + "s";
+
+
+    star.style.animationDelay =
+
+        (
+            -Math.random() * 15
+        ) + "s";
+
+
+    document
+        .getElementById(
+            "stars"
+        )
+        .appendChild(
+            star
+        );
+
+}
+
+
+/* =====================================================
+   170 YILDIZ
+===================================================== */
+
+for (
+    let i = 0;
+    i < 170;
+    i++
+) {
+
+    createStar();
+
+}
+
+
+/* =====================================================
+   BAŞLAT
+===================================================== */
+
+showQuestion();
+
+
+</script>
+
+</body>
+</html>
